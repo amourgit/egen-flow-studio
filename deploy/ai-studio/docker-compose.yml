@@ -143,6 +143,10 @@ services:
         VITE_BACKEND_URL: ${VITE_BACKEND_URL:-}
     ports:
       - '${WEB_BIND:-0.0.0.0}:${WEB_PORT:-8080}:80'
+    environment:
+      # EGEN embedding (README "EGEN embedding"); both empty = the app refuses to be framed.
+      EGEN_FRAME_ANCESTORS: ${EGEN_FRAME_ANCESTORS:-}
+      EGEN_PUBLIC_URL: ${EGEN_PUBLIC_URL:-}
     depends_on:
       - backend
     deploy:

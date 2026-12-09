@@ -78,6 +78,9 @@ FROM nginx:1.31-alpine AS web
 COPY deploy/ai-studio/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY deploy/ai-studio/nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=frontend-build /app/dist/apps/ai-studio /usr/share/nginx/html
+# Optional EGEN iframe embedding; inert unless EGEN_FRAME_ANCESTORS is set (README "EGEN embedding").
+COPY deploy/ai-studio/egen/egen-config.json.template /usr/share/egen/egen-config.json.template
+COPY --chmod=755 deploy/ai-studio/egen/40-egen-embed.sh /docker-entrypoint.d/40-egen-embed.sh
 
 # Public demo only: `web` plus the HubSpot contact form. deploy-ai-studio.yml writes both
 # copied files first; every other build names `--target web` (README "Contact form").

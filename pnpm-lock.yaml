@@ -18,6 +18,9 @@ catalogs:
     '@phosphor-icons/react':
       specifier: ^2.1.7
       version: 2.1.7
+    '@temporalio/activity':
+      specifier: ^1.23.0
+      version: 1.23.0
     '@temporalio/client':
       specifier: ^1.23.0
       version: 1.23.0
@@ -140,6 +143,9 @@ importers:
 
   apps/ai-studio:
     dependencies:
+      '@egen-civitas/esm-embed-client':
+        specifier: ^0.14.0
+        version: 0.14.0(react@19.3.1)
       '@iconify-icons/ph':
         specifier: 'catalog:'
         version: 2.0.0
@@ -192,6 +198,9 @@ importers:
         specifier: ^5.0.1
         version: 5.1.0(@types/react@19.3.3)(immer@10.1.1)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))
     devDependencies:
+      '@egen-civitas/esm-embed-protocol':
+        specifier: ^0.15.0
+        version: 0.15.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -1529,6 +1538,17 @@ packages:
 
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
+
+  '@egen-civitas/esm-embed-client@0.14.0':
+    resolution: {integrity: sha512-O86Ee3Y0BWJ8k5xmmmpEDeNgsBrxJk/KEtjIZpJ/dDVmdXv8IJzLXcQA5MbLEHCmv1hx3A8OlKefPTPoxUK+bA==}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
+
+  '@egen-civitas/esm-embed-protocol@0.15.0':
+    resolution: {integrity: sha512-4m0+tllq+2E/edqRh62i+Iz/njvMQOXHpYY4P2UX649honFbq45Ds2PbCRHCmOI9X3bmXo0gmw1HGVVE4p26iQ==}
 
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
@@ -9753,6 +9773,14 @@ snapshots:
   '@date-fns/tz@1.5.0': {}
 
   '@drizzle-team/brocli@0.10.2': {}
+
+  '@egen-civitas/esm-embed-client@0.14.0(react@19.3.1)':
+    dependencies:
+      '@egen-civitas/esm-embed-protocol': 0.15.0
+    optionalDependencies:
+      react: 19.3.1
+
+  '@egen-civitas/esm-embed-protocol@0.15.0': {}
 
   '@emmetio/abbreviation@2.3.3':
     dependencies:

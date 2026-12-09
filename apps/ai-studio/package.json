@@ -13,6 +13,7 @@
     "test:watch": "vitest --passWithNoTests"
   },
   "dependencies": {
+    "@egen-civitas/esm-embed-client": "^0.14.0",
     "@iconify-icons/ph": "catalog:",
     "@phosphor-icons/react": "^2.1.7",
     "@workflow-builder/types": "workspace:*",
@@ -32,6 +33,7 @@
     "zustand": "^5.0.1"
   },
   "devDependencies": {
+    "@egen-civitas/esm-embed-protocol": "^0.15.0",
     "@types/react": "catalog:",
     "@vitejs/plugin-react": "^4.3.4",
     "@workflowbuilder/sdk": "workspace:*",

@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 1,
+  "name": "@civitas/esm-workflow-studio-app",
+  "version": "@EGEN_APP_VERSION@",
+  "title": "Workflow Studio",
+  "url": "@EGEN_PUBLIC_URL@",
+  "route": "workflow-studio",
+  "technology": "react",
+  "navigation": { "mode": "history", "basePath": "/" },
+  "placement": { "rail": "left", "group": "Automatisation", "icon": "Workflow" },
+  "capabilities": { "locale": {}, "navigation": {} },
+  "iframe": {
+    "sandbox": ["allow-downloads", "allow-modals", "allow-popups-to-escape-sandbox"],
+    "allow": ["clipboard-read", "clipboard-write", "fullscreen"]
+  },
+  "config": {}
+}

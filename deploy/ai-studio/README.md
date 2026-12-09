@@ -249,6 +249,51 @@ The `web` container speaks plain HTTP on the internal port. Pick one:
 Keep 8233 (Temporal UI) and the Postgres ports unreachable from outside —
 this compose never publishes them; don't undo that.
 
+## EGEN embedding
+
+The `web` image can be shown inside the [EGEN](https://github.com/amourgit/Frontend-esm-core) Shell as an
+embedded app (an iframe driven by the Core's embed SDK, protocol v2). It is off by default: with the two
+variables below empty the app still refuses to be framed (`frame-ancestors 'none'`, `X-Frame-Options DENY`).
+
+| Variable               | Role                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `EGEN_FRAME_ANCESTORS` | Shell origin(s) allowed to frame the app: https, or http on localhost; space or comma separated. |
+| `EGEN_PUBLIC_URL`      | Public URL of this app (https, or http on localhost). Published as `/egen-config.json`.          |
+
+At container start, `egen/40-egen-embed.sh` (only when `EGEN_FRAME_ANCESTORS` is set) replaces
+`frame-ancestors 'none'` with `frame-ancestors 'self' <origins>` and drops `X-Frame-Options`, which cannot name several
+origins. It publishes the allowed origins at `/egen-host-origins.json` (read by the app, never `*`) and the declaration
+at `/egen-config.json` (identity, route `workflow-studio`, left-rail placement, requested capabilities and iframe rights).
+Anything that is not an origin is ignored.
+
+In the Core, declare the app in `external-apps.json`, where the operator approves the ceiling of rights, then sync:
+
+```json
+{
+  "embed": [
+    {
+      "manifest": "https://studio.example.org/egen-config.json",
+      "grants": {
+        "iframe": {
+          "sandbox": ["allow-downloads", "allow-modals", "allow-popups-to-escape-sandbox"],
+          "allow": ["clipboard-read", "clipboard-write", "fullscreen"]
+        }
+      }
+    }
+  ]
+}
+```
+
+`yarn external:sync`, then restart the Shell. Nothing is published as a package. For a local Core, serve this image
+on a free port (the Core's own `serve-prod` uses 8080, so set `WEB_PORT`), use `http://localhost:<port>` for
+`EGEN_PUBLIC_URL`, the Core's origin for `EGEN_FRAME_ANCESTORS`, and `EGEN_EXTERNAL_ALLOW_HTTP=true` on the Core side.
+
+The app asks the Core for two services only: the interface language and shared navigation (the Core's address bar
+and the app's show the same page, `?workflowId=` / `?executionId=` included). Identity, rights and API calls do not go
+through the Core. **Production still needs the backend's `AuthPort`** (see
+[`apps/backend/auth-port.decision-log.md`](../../apps/backend/auth-port.decision-log.md)): framing the app does not
+authenticate anyone, and the reference `AllowAllAuthPort` must not face a network.
+
 ## Security headers
 
 nginx answers the SPA with the headers an automated scan (Mozilla Observatory
