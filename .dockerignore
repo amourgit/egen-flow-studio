@@ -36,11 +36,13 @@ examples/
 **/.yarnrc*
 
 # certificate material is mounted at runtime — never built into an image. The
-# Dockerfile needs two directories from deploy/, so the rest stays out of the context:
+# Dockerfile needs three directories from deploy/, so the rest stays out of the context:
 # a TEMPORAL_TLS_DIR under deploy/ cannot reach COPY . . whatever it is named.
+# Every `COPY deploy/...` of the Dockerfile must be listed here (deploy-dockerignore.test.ts checks it).
 deploy/
 !deploy/ai-studio/nginx
 !deploy/ai-studio/contact-form
+!deploy/ai-studio/egen
 **/*.pem
 **/*.key
 **/*.crt
